@@ -1,0 +1,4 @@
+﻿Soubor,CisloFaktury,Dodavatel,ICO,VariabilniSymbol,Objednavka,DatumVystaveni,DatumSplatnosti,CelkemBezDPH,CelkemKUhrade,PocetPolozek
+faktura_01_vzorove-dily.pdf,2026-0871,Vzorové díly s.r.o.,00000101,20260871,OBJ-2026-0218,2026-11-03,2026-11-17,15895.00,19232.95,3
+faktura_02_ukazkova-chladiva.pdf,FV/26/1140,Ukázková chladiva a.s.,00000202,261140,OBJ-2026-0231,2026-11-12,2026-12-12,39590.00,46013.90,3
+faktura_03_priklad-tisk.pdf,1260455,Příklad Tisk s.r.o.,00000303,1260455,OBJ-2026-0240,2026-11-26,2026-12-10,60615.00,73344.15,27

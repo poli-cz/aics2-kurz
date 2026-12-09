@@ -1,0 +1,16 @@
+﻿Title,Zakaznik,Email,Produkt,DatumPredani,Popis,NavrhReseni,Stav,NavrhKompenzace
+R-2026-0401,Jana Veselá,jana.vesela@example.com,KT-8,2025-10-02,Chyba E04 se vrací i po vyčištění vodního filtru.,,Odesláno,0
+R-2026-0402,Tomáš Hrubý,tomas.hruby@example.com,KT-16,2022-06-20,"Kompresor hlučí a vypíná se. Servisní prohlídky proběhly každý rok, zápisy jsou doložené. Dva dny bez topení.",,Schváleno,1500
+R-2026-0403,Eva Králová,eva.kralova@example.com,KT-12,2024-05-17,Nesvítí displej vnitřního panelu.,,Zamítnuto,0
+R-2026-0404,Marek Sýkora,marek.sykora@example.com,KT-12,2023-02-08,Kompresor nestartuje. Zákazník nemá doklad o žádné servisní prohlídce.,,Zamítnuto,0
+R-2026-0405,Lenka Pokorná,lenka.pokorna@example.com,KT-8,2026-01-22,"Chyba E17, zařízení krátce po startu vypne. Jeden den bez topení.",,Odesláno,750
+R-2026-0406,Jiří Beneš,jiri.benes@example.com,KT-16,2025-08-11,"U vnitřní jednotky prosakuje voda, dům byl osm dní bez topení.",,Čeká na schválení,6000
+R-2026-0407,Alena Horáková,alena.horakova@example.com,KT-12,2025-12-03,"Chyba E21, ventilátor se točí pomalu. Dva dny bez topení.",,Schváleno,1500
+R-2026-0408,Pavel Urban,pavel.urban@example.com,KT-8,2024-02-29,"Chyba E21, ventilátor se netočí.",,Nová,
+R-2026-0409,Monika Bartošová,monika.bartosova@example.com,KT-12,2026-09-15,"Topná voda má nízkou teplotu, v domě je 17 °C.",,Nová,
+R-2026-0410,Karel Němec,karel.nemec@example.com,KT-16,2024-12-19,"Třetí výskyt chyby E17 za půl roku, devět dní bez topení.",,Čeká na schválení,6750
+R-2026-0411,Zuzana Říhová,zuzana.rihova@example.com,KT-12,2025-07-04,Chyba E04. Zákaznice vodní filtr od předání nikdy nečistila.,,Nová,
+R-2026-0412,Petr Malý,petr.maly@example.com,KT-12,2025-03-14,"V listopadu 2026 chyba E21, ventilátor se netočí, dva dny bez topení.",,Nová,
+R-2026-0413,Ivana Kolářová,ivana.kolarova@example.com,KT-8,2023-06-30,"Kompresor se přehřívá. Servisní prohlídky proběhly každý rok, zápisy jsou doložené.",,Nová,
+R-2026-0414,Roman Doležal,roman.dolezal@example.com,KT-16,2026-04-27,Venkovní jednotka vibruje a ruší sousedy v noci.,,Nová,
+R-2026-0415,Hana Součková,hana.souckova@example.com,KT-12,2025-06-06,Chybí druhý klíč k hlavnímu vypínači.,,Odesláno,0

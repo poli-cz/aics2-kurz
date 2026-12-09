@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "cislo": { "type": "string" },
+    "zaruka": { "type": "string" },
+    "reseni": { "type": "string" },
+    "kompenzaceKc": { "type": "integer" },
+    "schvaluje": { "type": "string" },
+    "nejiste": { "type": "string" }
+  },
+  "required": ["cislo", "zaruka", "reseni", "kompenzaceKc", "schvaluje", "nejiste"]
+}

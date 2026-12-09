@@ -1,0 +1,150 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Contoso Pocasi",
+    "description": "Předpověď počasí pro plánování venkovní montáže tepelných čerpadel. Data poskytuje Open-Meteo.com (CC BY 4.0).",
+    "version": "1.0.0",
+    "termsOfService": "https://open-meteo.com/en/terms",
+    "license": { "name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/" }
+  },
+  "host": "api.open-meteo.com",
+  "basePath": "/v1",
+  "schemes": ["https"],
+  "consumes": [],
+  "produces": ["application/json"],
+  "paths": {
+    "/forecast": {
+      "get": {
+        "operationId": "GetPredpoved",
+        "summary": "Předpověď počasí pro montáž",
+        "description": "Vrátí hodinovou předpověď teploty (°C) a větru (m/s) pro zadané místo a dny. Použijte, když se uživatel ptá, zda lze v daném místě a dni naplánovat venkovní montáž.",
+        "parameters": [
+          {
+            "name": "latitude",
+            "in": "query",
+            "required": true,
+            "type": "number",
+            "format": "double",
+            "x-ms-summary": "Zeměpisná šířka",
+            "description": "Zeměpisná šířka místa montáže v desetinných stupních, například 49.59 pro Olomouc."
+          },
+          {
+            "name": "longitude",
+            "in": "query",
+            "required": true,
+            "type": "number",
+            "format": "double",
+            "x-ms-summary": "Zeměpisná délka",
+            "description": "Zeměpisná délka místa montáže v desetinných stupních, například 17.25 pro Olomouc."
+          },
+          {
+            "name": "start_date",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "První den",
+            "description": "První den předpovědi ve tvaru RRRR-MM-DD. Nejvýše 15 dní od dneška."
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "Poslední den",
+            "description": "Poslední den předpovědi ve tvaru RRRR-MM-DD. Pro jeden den stejný jako první den."
+          },
+          {
+            "name": "hourly",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "default": "temperature_2m,wind_speed_10m",
+            "x-ms-visibility": "internal",
+            "x-ms-summary": "Veličiny"
+          },
+          {
+            "name": "wind_speed_unit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "default": "ms",
+            "x-ms-visibility": "internal",
+            "x-ms-summary": "Jednotka větru"
+          },
+          {
+            "name": "timezone",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "default": "Europe/Prague",
+            "x-ms-visibility": "internal",
+            "x-ms-summary": "Časové pásmo"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Hodinová předpověď",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "latitude": { "type": "number", "format": "double", "x-ms-summary": "Šířka bodu předpovědi" },
+                "longitude": { "type": "number", "format": "double", "x-ms-summary": "Délka bodu předpovědi" },
+                "timezone": { "type": "string", "x-ms-summary": "Časové pásmo" },
+                "hourly_units": {
+                  "type": "object",
+                  "x-ms-summary": "Jednotky",
+                  "properties": {
+                    "time": { "type": "string", "x-ms-summary": "Formát času" },
+                    "temperature_2m": { "type": "string", "x-ms-summary": "Jednotka teploty" },
+                    "wind_speed_10m": { "type": "string", "x-ms-summary": "Jednotka větru" }
+                  }
+                },
+                "hourly": {
+                  "type": "object",
+                  "x-ms-summary": "Hodinové hodnoty",
+                  "description": "Tři stejně dlouhá pole, hodnoty na stejné pozici patří ke stejné hodině.",
+                  "properties": {
+                    "time": {
+                      "type": "array",
+                      "x-ms-summary": "Hodiny",
+                      "description": "Začátek hodiny v místním čase.",
+                      "items": { "type": "string" }
+                    },
+                    "temperature_2m": {
+                      "type": "array",
+                      "x-ms-summary": "Teploty",
+                      "description": "Teplota ve 2 metrech nad zemí v °C.",
+                      "items": { "type": "number", "format": "double" }
+                    },
+                    "wind_speed_10m": {
+                      "type": "array",
+                      "x-ms-summary": "Vítr",
+                      "description": "Rychlost větru v 10 metrech nad zemí v m/s.",
+                      "items": { "type": "number", "format": "double" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Chybný parametr",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "error": { "type": "boolean", "x-ms-summary": "Chyba" },
+                "reason": { "type": "string", "x-ms-summary": "Důvod" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {},
+  "parameters": {},
+  "responses": {},
+  "securityDefinitions": {},
+  "security": [],
+  "tags": []
+}
